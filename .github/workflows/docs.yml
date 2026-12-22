@@ -29,6 +29,8 @@ env:
   BACKEND_REPO: ${{ vars.BACKEND_REPO || format('{0}/lab-mango', github.repository_owner) }}
   IMAGE: ghcr.io/${{ github.repository }}
 
+# The source repositories are public, so the built-in token can read them. If they become private, set the
+# secret SOURCE_REPOS_READ_TOKEN: the built-in token only reaches this repository and public ones.
 jobs:
   build:
     name: Sync and build
@@ -45,7 +47,7 @@ jobs:
         with:
           repository: ${{ env.FRONTEND_REPO }}
           ref: main
-          token: ${{ secrets.SOURCE_REPOS_READ_TOKEN }}
+          token: ${{ secrets.SOURCE_REPOS_READ_TOKEN || github.token }}
           path: beauty
           sparse-checkout: |
             README.md
@@ -56,7 +58,7 @@ jobs:
         with:
           repository: ${{ env.BACKEND_REPO }}
           ref: main
-          token: ${{ secrets.SOURCE_REPOS_READ_TOKEN }}
+          token: ${{ secrets.SOURCE_REPOS_READ_TOKEN || github.token }}
           path: lab-mango
           # core/ is checked out whole: the sync needs the code files that docs link to.
           sparse-checkout: |

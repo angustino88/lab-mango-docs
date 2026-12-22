@@ -19,7 +19,8 @@ monitoring. These guides explain how to use it. Pick the guide for your role.
 Roles build on each other: **admin > coordinator > user**. An admin can do everything a coordinator can,
 and a coordinator everything a user can.
 
-New to Lab Mango? Start with [Getting started](./getting-started.md).
+New to Lab Mango? Read [What is Lab Mango](./overview.md), then [Getting started](./getting-started.md). For
+everything the app can do, see [Features](./features.md).
 
 :::tip Not sure which role you have?
 Open Lab Mango and look at the left menu. If you see **Spaces**, **Equipment**, **Finance** and **Insights**, you are a

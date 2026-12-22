@@ -9,7 +9,7 @@ The Lab Mango documentation site (Docusaurus), served from its own server:
 | Path | What | Edited where |
 |---|---|---|
 | `docs/guides/` | User guides | Here |
-| `docs/developer/index.md`, `docs-workflow.md` | Developer handbook landing pages | Here |
+| `docs/developer/index.md`, `system-architecture.md`, `docs-workflow.md` | Developer handbook pages that span the repositories | Here |
 | `docs/developer/frontend/` | Frontend docs (generated, gitignored) | Frontend repository: `README.md`, `docs/` |
 | `docs/developer/backend/` | Backend docs (generated, gitignored) | Backend repository: `docs/`, `core/**/docs/`, … |
 | `scripts/sync-docs.mjs` | Copies and link-rewrites the developer docs | Here |
@@ -53,7 +53,7 @@ To restrict the developer section to engineers, protect `/developer/` at the pro
 
 | Where | Name | Purpose |
 |---|---|---|
-| Secret (this repo) | `SOURCE_REPOS_READ_TOKEN` | Read access to the frontend and backend repositories |
+| Secret (this repo) | `SOURCE_REPOS_READ_TOKEN` | Read access to the frontend and backend repositories. Only needed if they are private |
 | Variable (this repo) | `DOCS_SITE_URL` | Public URL of the docs, e.g. `https://docs.labmango.example` |
 | Variable (this repo) | `DOCS_APP_URL` | URL of the Lab Mango app, for the "Open Lab Mango" link (hidden if unset) |
 | Variable (this repo) | `FRONTEND_REPO`, `BACKEND_REPO` | Only if the repositories are not `<same owner>/beauty` and `<same owner>/lab-mango` |

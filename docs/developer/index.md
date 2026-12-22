@@ -17,6 +17,7 @@ them on every build, so it always shows what is on `main`. See [How docs are syn
 
 | I want to… | Read |
 |---|---|
+| See how the app, backend, router and agents fit together | [System architecture](./system-architecture.md) |
 | Set up the frontend | [Frontend › Getting started](./frontend/getting-started.md) |
 | Use the colours and status tones correctly | [Frontend › Design system](./frontend/design-system.md) |
 | Set up the backend | [Backend › Getting started](./backend/getting-started.md) |
