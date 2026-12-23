@@ -6,27 +6,44 @@ import styles from './index.module.css';
 
 type Card = { title: string; audience: string; body: string; to: string; cta: string };
 
-const guides: Card[] = [
+const mainRoles: Card[] = [
   {
-    title: 'Lab user',
+    title: 'Lab Member',
     audience: 'Everyone',
     body: 'Book benches, manage your bookings, follow the dashboards and ask for help.',
-    to: '/guides/lab-user',
-    cta: 'Lab user guide',
+    to: '/guides/lab-member',
+    cta: 'Lab Member guide',
   },
   {
-    title: 'Lab coordinator',
-    audience: 'Coordinators',
-    body: 'Approve bookings, keep spaces and equipment up to date, track finance, run the support desk.',
+    title: 'Lab Coordinator',
+    audience: 'Runs the lab',
+    body: 'Approve bookings, look after spaces, equipment and keys, run audits, raise requisitions, handle tickets.',
     to: '/guides/lab-coordinator',
-    cta: 'Coordinator guide',
+    cta: 'Lab Coordinator guide',
   },
   {
-    title: 'Lab admin',
-    audience: 'Admins',
-    body: 'Decide who holds which role, keep access right, configure the support desk.',
-    to: '/guides/lab-admin',
-    cta: 'Admin guide',
+    title: 'Lab Administrator',
+    audience: 'Owns the lab system',
+    body: 'Approve requisitions and device profiles, import lab data, set up 5S audits and the Service Desk.',
+    to: '/guides/lab-administrator',
+    cta: 'Lab Administrator guide',
+  },
+];
+
+const extraRoles: Card[] = [
+  {
+    title: 'Lab Storekeeper',
+    audience: 'Extra role',
+    body: 'Receive deliveries for every requisition that has been sent, and record loan returns.',
+    to: '/guides/extra-roles/lab-storekeeper',
+    cta: 'Lab Storekeeper guide',
+  },
+  {
+    title: 'Lab Finance',
+    audience: 'Extra role',
+    body: 'Record expenses and payments, and read the finance report.',
+    to: '/guides/extra-roles/lab-finance',
+    cta: 'Lab Finance guide',
   },
 ];
 
@@ -57,15 +74,30 @@ export default function Home(): ReactNode {
         <header className={styles.hero}>
           <h1 className={styles.title}>Lab Mango documentation</h1>
           <p className={styles.lead}>
-            How to use Lab Mango in your role, and how it is built. New here? Start with{' '}
-            <Link to="/guides/getting-started">Getting started</Link>.
+            How to use Lab Mango in your role, and how it is built. New here? Read{' '}
+            <Link to="/guides/overview">What is Lab Mango</Link>, then{' '}
+            <Link to="/guides/getting-started">Getting started</Link>. For everything the app can do, see{' '}
+            <Link to="/guides/features">Features</Link>.
           </p>
         </header>
 
         <section aria-labelledby="guides-heading">
-          <h2 id="guides-heading" className={styles.sectionTitle}>User guides</h2>
+          <h2 id="guides-heading" className={styles.sectionTitle}>Guides by role</h2>
           <div className={styles.grid}>
-            {guides.map((card) => (
+            {mainRoles.map((card) => (
+              <CardView key={card.title} card={card} />
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="extra-heading">
+          <h2 id="extra-heading" className={styles.sectionTitle}>Extra roles</h2>
+          <p className={styles.sectionLead}>
+            One added duty for a Lab Coordinator or a Lab Administrator.{' '}
+            <Link to="/guides/roles">Compare all roles</Link>.
+          </p>
+          <div className={styles.grid}>
+            {extraRoles.map((card) => (
               <CardView key={card.title} card={card} />
             ))}
           </div>

@@ -61,7 +61,7 @@ Different names are set with repository variables (see the README).
 
 | Secret | Repository | Needs |
 |---|---|---|
-| `SOURCE_REPOS_READ_TOKEN` | docs | **Contents: read** on the frontend and backend repositories |
+| `SOURCE_REPOS_READ_TOKEN` | docs | **Contents: read** on the frontend and backend repositories. Only needed if they are private; without it the workflow uses GitHub's built-in token, which can read public repositories |
 | `DOCS_DISPATCH_TOKEN` | frontend, backend | **Contents: read and write** on the docs repository (required for `repository_dispatch`) |
 
 In an organization, prefer a GitHub App or organization-owned tokens stored as organization secrets over personal

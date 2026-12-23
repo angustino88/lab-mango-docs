@@ -59,3 +59,19 @@ html[data-theme='dark'] {
   font-size: 0.8em;
   overflow-wrap: anywhere;
 }
+
+/* Screenshots in the guides: framed, never taller than a screen. `#small` and `#menu` in the image path set the width. */
+.screenshot img {
+  width: auto;
+  max-height: 640px;
+  border: 1px solid var(--ifm-toc-border-color);
+  border-radius: var(--ifm-global-radius);
+}
+
+.screenshot img[src$='#small'] {
+  max-width: min(100%, 460px);
+}
+
+.screenshot img[src$='#menu'] {
+  max-width: min(100%, 256px);
+}

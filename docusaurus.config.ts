@@ -16,7 +16,7 @@ const strict = process.env.DOCS_REQUIRE_ALL === '1';
 
 const config: Config = {
   title: 'Lab Mango Docs',
-  tagline: 'Guides for lab users, coordinators and admins, and the engineering handbook',
+  tagline: 'Guides for every lab role, and the engineering handbook',
   favicon: 'img/logo.svg',
 
   url: siteUrl,
@@ -95,9 +95,11 @@ const config: Config = {
           title: 'User guides',
           items: [
             { label: 'Getting started', to: '/guides/getting-started' },
-            { label: 'Lab user', to: '/guides/lab-user' },
-            { label: 'Lab coordinator', to: '/guides/lab-coordinator' },
-            { label: 'Lab admin', to: '/guides/lab-admin' },
+            { label: 'Roles at a glance', to: '/guides/roles' },
+            { label: 'Lab Member', to: '/guides/lab-member' },
+            { label: 'Lab Coordinator', to: '/guides/lab-coordinator' },
+            { label: 'Lab Administrator', to: '/guides/lab-administrator' },
+            { label: 'Extra roles', to: '/guides/extra-roles' },
           ],
         },
         {

@@ -87,3 +87,8 @@
   font-weight: 500;
   color: var(--ifm-color-primary);
 }
+
+.sectionLead {
+  color: var(--ifm-color-emphasis-700);
+  margin: 0 0 12px;
+}
