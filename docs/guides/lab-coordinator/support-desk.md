@@ -1,11 +1,11 @@
 ---
-sidebar_position: 7
+sidebar_position: 12
 title: Handling tickets
 ---
 
 # Handling tickets
 
-Coordinators are **support agents**. In **Service Desk** you see **all** tickets, not only your own.
+Lab Coordinators and Lab Administrators are **support agents**. In **Service Desk** you see **all** tickets, not only your own.
 
 ## Work a ticket
 
@@ -22,4 +22,13 @@ Each priority can have response and resolution targets. A ticket shows **OK**, *
 **Paused** or **Met**. Statuses that wait for the requester pause the clock. When a target is breached, the
 assignee and the team lead are notified.
 
-Workload, SLA health, throughput and satisfaction ratings are available to agents in the ticket statistics.
+## Take a resource out of service
+
+When a ticket is about a broken room, station, bench or equipment unit, link the resource and take it out of service from
+the ticket with **Take out of service**. Nobody can book it meanwhile. Use **Record repair** when it is fixed, then **Repair
+works** after you checked it. If the check fails, the resource stays out of service.
+
+## Work logs and reports
+
+- **Work logs** record the time spent on tickets. You see everyone's.
+- **Reports** show response and resolution targets, the backlog, and the resources that fail most.

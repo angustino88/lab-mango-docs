@@ -2,7 +2,8 @@
 
 The Lab Mango documentation site (Docusaurus), served from its own server:
 
-- **User guides** for lab users, lab coordinators and lab admins, written here in `docs/guides/`.
+- **User guides** for each lab role (Lab Member, Lab Coordinator, Lab Administrator) and extra role (Lab Storekeeper,
+  Lab Finance), written here in `docs/guides/`.
 - **Developer handbook** synced on every build from the frontend (`beauty`) and backend (`lab-mango`) repositories:
   architecture, design specs, conventions, API standards, feature specs, decisions and engineering rules.
 

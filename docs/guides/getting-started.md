@@ -14,7 +14,7 @@ title: Getting started
 
 Your access comes from your company group membership. When you join a lab group you get the matching Lab Mango
 role. If you can sign in but cannot create bookings, or a page says **Access denied (403)**, your account has no
-role yet, or a lower one than the page needs. Ask your lab admin; see [Roles and access](./lab-admin/roles-and-access.md).
+role yet, or not the role the page needs. Ask a Lab Administrator, and see [Roles at a glance](./roles.md).
 
 ## Find your way around
 
@@ -30,12 +30,15 @@ The left menu groups the pages. Everyone sees:
 | **Get started** | Short guided tours of the app |
 | **Service Desk** | Ask the lab team for help and follow your requests |
 
-Coordinators and admins see more pages, such as **Spaces**, **Equipment** and **Requisition management**. See the
-[coordinator guide](./lab-coordinator/index.md), or [Features](./features.md) for every page and who can use it.
+Lab Coordinators and Lab Administrators see more pages, such as **Spaces**, **Equipment** and **Requisition management**.
+**Expenses** and **Finance report** appear only with the extra role Lab Finance. [Features](./features.md) lists every page
+and who can use it.
 
 In the header:
 
-- the **book icon** opens this documentation;
+- the **bell** shows your alerts and reminders;
+- **Get started** opens the guided tours, including one for the page you are on;
+- **Support & feedback** sends feedback or reports a problem from any page;
 - the **sun/moon icon** switches between light and dark mode.
 
 ## How statuses are shown
@@ -53,5 +56,5 @@ Lab Mango uses the same colours for statuses everywhere, so you can read a page 
 
 ## Get help
 
-- Something in the lab is broken or you need equipment: create a ticket in the [Service Desk](./lab-user/support-tickets.md).
-- A question about how Lab Mango works: check the [FAQ](./faq.md), then ask your lab coordinator.
+- Something in the lab is broken or you need equipment: create a ticket in the [Service Desk](./lab-member/support-tickets.md).
+- A question about how Lab Mango works: check the [FAQ](./faq.md), then ask a Lab Coordinator.

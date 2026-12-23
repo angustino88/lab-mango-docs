@@ -5,13 +5,14 @@ title: Approving bookings
 
 # Approving bookings
 
-Bookings longer than 4 hours need approval. As a coordinator you see **everyone's** bookings in **My bookings** and
-the calendar, so you can find and decide pending requests.
+Bookings longer than 4 hours need approval. As a Lab Coordinator you can see and decide everyone's.
 
 ## Find pending requests
 
-In **My bookings**, filter the **Approval** column to **Pending**. Only bookings that are **Reserved** and
-**Pending** can be decided.
+1. Open **My bookings** and turn on the switch in the **Creator** column. It shows bookings from everyone, not only yours.
+2. Filter the **Approval** column to **Pending**.
+
+Only bookings that are **Reserved** and **Pending** can be decided.
 
 ## Approve or reject
 
@@ -22,11 +23,17 @@ In **My bookings**, filter the **Approval** column to **Pending**. Only bookings
 Lab Mango records who decided and when. A decision is final: deciding again returns a conflict.
 
 :::warning Separation of duties
-You cannot approve or reject a booking that you created or that is for you, even as an admin. Ask another
-coordinator or admin.
+You cannot approve or reject a booking that you created or that is for you, even as a Lab Administrator. Ask another
+Lab Coordinator or Lab Administrator.
 :::
 
 ## Change or cancel someone else's booking
 
-Coordinators and admins can edit or cancel any booking that is not completed, expired or cancelled. Use the
-**Edit** icon in **My bookings**, or open the booking in the calendar. Tell the person why.
+You can edit or cancel any booking that is not completed, expired or cancelled. Use **Edit booking** in
+**My bookings**, or open the booking in the calendar. Tell the person why.
+
+## Bookings and downtime
+
+A downtime window closes a bench to bookings. When you plan one, you can keep it open to lab operators
+(Lab Coordinators and Lab Administrators), for example to do the maintenance work. See
+[Plan downtime](./spaces.md#plan-downtime).

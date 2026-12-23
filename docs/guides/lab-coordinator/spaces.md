@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 4
 title: Spaces
 ---
 
@@ -14,11 +14,26 @@ is placed on a bench, at a station, in a room, or at an untracked place describe
 | **Rooms** | Create and edit rooms: identity, capacity and layout |
 | **Stations** | Create and edit stations and the room each belongs to |
 | **Benches** | Create and edit benches, their station, configuration and connected equipment |
+| **3D models** | Choose the models that the 3D dashboard shows |
+
+## Plan downtime
+
+Downtime closes a room, station, bench or equipment unit for a time. It passes down: downtime on a room also blocks
+bookings on every bench inside it.
+
+1. Open the room, station or bench and select **Schedule downtime**.
+2. Choose the condition: planned maintenance, or out of service because something failed.
+3. Choose a reason, a start and an end. Leave the end empty if you do not know it yet; the downtime then lasts until you
+   end it.
+4. Under **Who can still book?**, decide whether lab operators can keep booking the benches.
+5. If bookings overlap, Lab Mango lists them. Select **Cancel bookings & schedule**, or choose another period.
+
+End the downtime when the work is done. The resource is then operational again.
 
 ## Import from Excel
 
-Only **admins** can import or export the lab data workbook. Coordinators do not see the button; ask an admin if you have
-many records to add. See [Import lab data from Excel](../lab-admin/index.md#import-lab-data-from-excel).
+Only **Lab Administrators** can import or export the lab data workbook, and only they see the button. Ask one if you have
+many records to add. See [Import lab data from Excel](../lab-administrator/index.md#import-lab-data-from-excel).
 
 ## Tips
 

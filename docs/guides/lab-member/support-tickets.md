@@ -27,4 +27,9 @@ You see the tickets you requested, created or watch. Filter by **Open**, **In Pr
 - edit it while it is still open;
 - rate the support (1–5) after it is resolved.
 
+You can also log the time you spend on a ticket. **Work logs** lists your entries.
+
+Some request types have their own questions, and some need an approval before the lab team starts. After you send a
+request that needs approval, you can no longer change its subject, description, type or category.
+
 The lab team works to response and resolution targets set by priority, and you are notified when the ticket changes.

@@ -42,18 +42,19 @@ There are three main roles. Each one includes everything the role before it can 
 
 | Role | Mainly |
 |---|---|
-| **Lab user** (shown as *Lab Member* in the app) | Books benches, follows the dashboards, asks for help |
-| **Lab coordinator** | Runs the lab: approvals, spaces, equipment, maintenance, audits, tickets |
-| **Lab admin** | Approves requisitions, imports lab data, configures the Service Desk and 5S audits |
+| **Lab Member** | Books benches, follows the dashboards, asks for help |
+| **Lab Coordinator** | Runs the lab: approvals, spaces, equipment, keys, maintenance, audits, requisitions, tickets |
+| **Lab Administrator** | Owns the lab system: approves requisitions and device profiles, imports lab data, sets up 5S audits and the Service Desk |
 
-Two extra roles can be added to a coordinator or an admin. Being an admin does **not** include them:
+Two extra roles can be added to a Lab Coordinator or a Lab Administrator. Neither main role includes them:
 
 | Extra role | Adds |
 |---|---|
-| **Lab Finance** | Expenses and the finance report |
 | **Lab Storekeeper** | Recording deliveries and loan returns for every requisition that has been sent |
+| **Lab Finance** | Expenses and the finance report |
 
-Roles come from your company user groups. See [Roles and access](./lab-admin/roles-and-access.md).
+[Roles at a glance](./roles.md) compares them in full. Roles come from your company user groups; see
+[Roles and access](./lab-administrator/roles-and-access.md).
 
 ## What it works with
 
@@ -70,4 +71,5 @@ Lab computers and sensors only report if your lab has set them up.
 
 - [Getting started](./getting-started.md): sign in and find your way around.
 - [Features](./features.md): what the app can do.
+- [Roles at a glance](./roles.md): who can do what.
 - Engineers: [System architecture](../developer/system-architecture.md).
