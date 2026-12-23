@@ -5,8 +5,10 @@ Run inside a THROWAWAY backend checkout and database, after `tools.stubs ... sce
 Everything here is made up. It uses the ORM for what the API cannot create (catalogs and the past).
 """
 
+import json
 import random
 from datetime import datetime, timedelta
+from pathlib import Path
 
 from django.apps import apps
 from django.conf import settings
@@ -25,13 +27,16 @@ day = lambda d, h, m=0: (today + timedelta(days=d)).replace(hour=h, minute=m)  #
 # People -----------------------------------------------------------------------------------------------------------
 U = {}
 KEYS = ("alice", "carol", "adam", "dave", "ivy", "nora", "olivia", "eddie", "ella", "paul", "priya", "sam", "fiona")
-for user in g("User").objects.all():  # rerun-safe: usernames change from stub.<key> to <first>.<last> at the end
+# From the stub file, because a profile has no display name before the first sign-in.
+NAMES = {p["key"]: p["name"] for p in json.loads(Path("tools/stubs/personas.json").read_text())["personas"]}
+for user in g("User").objects.all():  # rerun-safe: seed_live.py changes stub.<key> to <first>.<last>
     key = user.username.removeprefix("stub.").split(".")[0]
     if key not in KEYS:
         continue
     U[key] = user
-    user.email = (user.display_name or user.username).lower().replace(" ", ".") + "@example.com"
-    user.save(update_fields=["email"])
+    user.display_name = NAMES[key]
+    user.email = NAMES[key].lower().replace(" ", ".") + "@example.com"
+    user.save(update_fields=["display_name", "email"])
     for track in ("member_v1", "coord_v1", "finance_v1", "admin_v1"):
         g("UserOnboardingTrack").objects.update_or_create(user=user, track_key=track, defaults={"status": "dismissed"})
 
@@ -199,10 +204,4 @@ for n, name in enumerate(("Bench problem", "Equipment problem", "Software and li
     g("TicketCategory").objects.get_or_create(name=name, defaults={"code": name[:4].upper().strip() + str(n), "sort_order": n})
 for name, color in (("hardware", "#c2410c"), ("network", "#1d4ed8"), ("waiting for part", "#7c3aed")):
     g("TicketLabel").objects.get_or_create(name=name, defaults={"color_hex": color})
-# The app shows usernames: replace the stub ones. Sign-in keeps working, it is bound to the Entra object id.
-for key, user in U.items():
-    old, user.username = user.username, user.email.split("@")[0]
-    user.save(update_fields=["username"])
-    Log.objects.filter(remote_user=old).update(remote_user=user.username)
-    g("ComputingActivity").objects.filter(remote_user=old).update(remote_user=user.username)
 print("hosts", {b.name: p.name for b, p in hosts.items()}, "bookings", Booking.objects.count(), "logs", Log.objects.count())

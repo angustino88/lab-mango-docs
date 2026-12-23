@@ -67,6 +67,12 @@ if hosts:
                     agent_id="1", event_id=uuid.uuid4(), reported_at=when, computer=pc, occurred_at=when, action=action,
                     subject_type="device", subject_id=device.serial_number, subject_name=device.name,
                 )  # fmt: skip
+# The app shows usernames: replace the stub ones. Only now, because the first sign-in finds the account by its stub name.
+for user in g("User").objects.filter(username__startswith="stub."):
+    old, user.username = user.username, user.email.split("@")[0]
+    user.save(update_fields=["username"])
+    for model in ("LabSessionLog", "ComputingActivity"):
+        g(model).objects.filter(remote_user=old).update(remote_user=user.username)
 # One person sees the welcome window; approvers and others do not.
 g("UserOnboardingTrack").objects.filter(user__username="ella.lindqvist").delete()
 print("readings", statuses, "connections", Connection.objects.count(), "events", Event.objects.count())
