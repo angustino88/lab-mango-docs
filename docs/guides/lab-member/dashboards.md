@@ -32,6 +32,10 @@ The **Leaderboard** ranks usage for the past week, the past month or all time. I
 - **Members:** score, booking attendance, booking utilization, release rate and session hours of each person;
 - **Benches:** the same kind of figures for each bench.
 
+Your own row is highlighted at the top of **Members**, whatever your rank.
+
+![The Leaderboard: the three highest scores, then a table with the score, attendance, utilization and hours of each member](../img/leaderboard.webp)
+
 Open a person or a bench to see its profile, with a weekly heatmap (7 days × 24 hours) of when it is busiest. Use the
 heatmap of a bench to find a quiet time to book. The **Assessment** in your own profile rates how you use your bookings, for
 example whether you attend them and release benches you do not need. As a Lab Member you see only your own assessment.
