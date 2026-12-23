@@ -15,7 +15,7 @@ A lab coordinator keeps the lab running. You can do everything in the [lab user 
 | Equipment in 12 categories, and software licenses | Equipment | [Equipment and licenses](./equipment.md) |
 | Requisitions and deliveries | Requisition management, Receiving management | [Procurement and finance](./finance.md) |
 | Usage analytics and live device monitoring | Analytics, Monitoring | [Insights](./insights.md) |
-| Answer and route tickets | Service Desk | [Service Desk](./support-desk.md) |
+| Answer and route tickets | Service Desk | [Handling tickets](./support-desk.md) |
 
 **Expenses** and **Finance report** need the extra role Lab Finance; see
 [Procurement and finance](./finance.md).

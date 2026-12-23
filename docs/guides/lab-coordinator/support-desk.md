@@ -1,9 +1,9 @@
 ---
 sidebar_position: 7
-title: Service Desk
+title: Handling tickets
 ---
 
-# Service Desk
+# Handling tickets
 
 Coordinators are **support agents**. In **Service Desk** you see **all** tickets, not only your own.
 

@@ -57,8 +57,10 @@ export default function Home(): ReactNode {
         <header className={styles.hero}>
           <h1 className={styles.title}>Lab Mango documentation</h1>
           <p className={styles.lead}>
-            How to use Lab Mango in your role, and how it is built. New here? Start with{' '}
-            <Link to="/guides/getting-started">Getting started</Link>.
+            How to use Lab Mango in your role, and how it is built. New here? Read{' '}
+            <Link to="/guides/overview">What is Lab Mango</Link>, then{' '}
+            <Link to="/guides/getting-started">Getting started</Link>. For everything the app can do, see{' '}
+            <Link to="/guides/features">Features</Link>.
           </p>
         </header>
 
