@@ -9,6 +9,8 @@ Lab Mango is a web app for running a shared engineering lab. It keeps one live r
 benches and equipment, and connects it to the work around them: booking a bench, lending an instrument, planning a
 calibration, buying new parts, reporting a fault.
 
+![The Dashboard, with the status of every bench](./img/dashboard.webp)
+
 ## What it helps with
 
 | Question | Where Lab Mango answers it |

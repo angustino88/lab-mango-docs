@@ -33,6 +33,8 @@ reason. You can only decide when:
 You can read every requisition, drafts included, but not change one unless it is shared with you. If the owner of a
 requisition has left, you can hand it over to someone else.
 
+![A requisition that awaits approval, with the Approve and Reject buttons](../img/approve-requisition.webp)
+
 ## Import lab data from Excel
 
 One workbook holds reference data, spaces, equipment and licenses. The **Excel import / export** button is on the
@@ -44,6 +46,8 @@ Mapping, Rooms, Stations, Benches, equipment and Licenses pages, and opens the s
 4. Read the check. It lists every problem and saves nothing yet.
 5. Import. Lab Mango saves every row, or nothing if any row has an error.
 
+![The Excel import and export window: blank template, current data, create or update, and the upload area](../img/excel-import.webp)
+
 ## Approve telemetry device profiles
 
 A device profile says how to read a sensor model. Sensors cannot use it until you approve it.
@@ -51,6 +55,8 @@ A device profile says how to read a sensor model. Sensors cannot use it until yo
 1. Open **Telemetry → Device profiles** and open the draft.
 2. Read the **bench test notes**. They must show that every register and scale was compared with a real reading.
 3. Select **Approve**.
+
+![A draft device profile with its bench test notes, register map and the Approve button](../img/device-profile.webp)
 
 A wrong profile gives wrong readings, so do not approve one without a bench test. To change an approved profile, someone
 saves a new version, which needs approval again.

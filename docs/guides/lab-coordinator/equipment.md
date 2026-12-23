@@ -6,7 +6,9 @@ title: Equipment and licenses
 # Equipment and licenses
 
 The **Equipment** menu has one page per category: Computing, Display, Debugging, Networking, Power, Accessories,
-Samples, Furniture, Instruments, Laboratory, Mechanical and Other, plus **Licenses**.
+Samples, Furniture, Instruments, Laboratory, Mechanical and Other. **Licenses** is its own entry below it.
+
+![The Instruments page: counts by status, and a table with the status and calibration of each unit](../img/equipment.webp)
 
 ## How an equipment status is worked out
 
@@ -31,6 +33,8 @@ Examples:
 | Given to a partner lab | **Transferred** |
 
 **In service** means the lab owns the unit and it is part of the active inventory. It does **not** mean "on a bench".
+
+![Equipment details of a borrowed multimeter: borrower, due date, lifecycle, condition, placement and loan](../img/equipment-details.webp)
 
 ## Common tasks
 
@@ -68,6 +72,8 @@ agent window:
   choose the computers it runs on and how often. Creating a check, deleting one, or changing what it runs needs a
   Lab Administrator.
 - **Found on lab hardware:** what the checks found, and what needs attention, such as a license that is not in the inventory.
+
+![The Licenses page with its three tabs and the license inventory](../img/licenses.webp)
 
 To load many licenses at once, ask a Lab Administrator to
 [import them from Excel](../lab-administrator/index.md#import-lab-data-from-excel).

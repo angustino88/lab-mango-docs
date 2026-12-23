@@ -25,6 +25,8 @@ You can invite Lab Coordinators and Lab Administrators.
 
 ## Raise a requisition
 
+![Requisition management with the number, vendor, dates, amount and status of each requisition](../img/requisitions.webp)
+
 1. In **Requisition management**, select **New requisition**. Choose how the lab gets the goods, for example through company
    procurement, as a loan, or as a transfer from another department.
 2. Add the lines you need. Each line needs a purpose before you can send it.
@@ -32,6 +34,8 @@ You can invite Lab Coordinators and Lab Administrators.
    requisition. If you change the draft after that, ask again.
 4. Send it to the company.
 5. When the company has ordered, record the order number and the vendor, and attach the purchase order.
+
+![A draft requisition that is ready to send: steps, amount, dates and references](../img/requisition.webp)
 
 Your lab decides whether every requisition needs approval. One that a Lab Storekeeper raises always does.
 
@@ -53,7 +57,7 @@ Your lab decides whether every requisition needs approval. One that a Lab Storek
 
 To record a delivery:
 
-1. Open the requisition and select **Receive goods**.
+1. Open the requisition and select **Receive goods**, or select **Receive** on a line in **Awaiting delivery**.
 2. Enter how many units you accept and reject on each line. If something differs from the order, say what arrived.
 3. Attach the proof of delivery, such as the delivery note or a photo.
 4. Print the record, have it signed, and upload the scan.

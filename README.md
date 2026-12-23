@@ -14,6 +14,7 @@ The Lab Mango documentation site (Docusaurus), served from its own server:
 | `docs/developer/frontend/` | Frontend docs (generated, gitignored) | Frontend repository: `README.md`, `docs/` |
 | `docs/developer/backend/` | Backend docs (generated, gitignored) | Backend repository: `docs/`, `core/**/docs/`, … |
 | `scripts/sync-docs.mjs` | Copies and link-rewrites the developer docs | Here |
+| `scripts/screenshots/` | Takes the screenshots of the user guides from a local app with sample data | Here |
 | `Dockerfile`, `deploy/nginx.conf` | The docs server | Here |
 
 ## Work locally

@@ -19,6 +19,10 @@ never changes a resource's status, place or bookings.
 4. Follow the checklist: **Pending**, **Done**, **Issues** and **Extra** (found here, but not expected here).
 5. Complete the session.
 
+To go on with a session later, choose it under **Resume open**.
+
+![An open audit session: progress at the top, the scanner on the left and the checklist on the right](../img/inventory-audit.webp)
+
 :::caution Completing marks the rest as missing
 When you complete a session, every item that is still pending is recorded as **Missing**. Cancel the session instead if you
 only want to stop: the scans you made are kept.

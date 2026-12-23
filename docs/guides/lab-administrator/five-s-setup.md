@@ -21,6 +21,8 @@ Lab Mango comes with a starting checklist. To change it or add your own:
 New audits use the published version. Audits that have already started keep the checks they began with. You cannot switch
 off a checklist while a schedule uses it.
 
+![A published 5S checklist with its places, score limits and checks](../img/five-s-checklist.webp)
+
 ## Schedules
 
 1. Open **Schedules** and add one: the place, the checklist and the rhythm, from weekly to every 2 months.
@@ -28,6 +30,8 @@ off a checklist while a schedule uses it.
 
 Each audit appears a few days before it is due and goes to the next auditor. With the default setting, one that nobody
 starts within 14 days after its due date is cancelled and counted as missed.
+
+![The Schedules tab with the checklist, rhythm, next due date and auditors of each place](../img/five-s-schedules.webp)
 
 ## Other things you can do
 

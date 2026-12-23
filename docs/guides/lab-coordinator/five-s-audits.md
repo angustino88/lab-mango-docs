@@ -11,6 +11,8 @@ as **Sort**, **Set in order**, **Shine**, **Standardize** and **Sustain**. Some 
 You can start and run an audit of any place and read all of them. A Lab Administrator manages the
 [checklists and schedules](../lab-administrator/five-s-setup.md).
 
+![The Places tab of the 5S page with the latest score, due date and open fixes of each place](../img/five-s.webp)
+
 ## Run an audit
 
 1. Open **5S audit** and select **Start audit**. Choose the place and the checklist. A place can have only one open audit.

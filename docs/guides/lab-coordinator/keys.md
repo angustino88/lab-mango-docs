@@ -8,6 +8,8 @@ title: Keys
 **Key management** records who has reserved or holds the physical keys in your key lockers. It is separate from
 bench bookings, and Lab Members do not see it. Lab Mango keeps the records; it does not open the locker.
 
+![Key management: the slots of a locker on the left, and the reservation form of the chosen key on the right](../img/keys.webp)
+
 ## Set up a locker
 
 1. Select **Add locker** and enter its name, location and number of slots.
@@ -36,4 +38,4 @@ A key that is not back in time shows as **Overdue**.
 - **Mark lost** disables the key and cancels its upcoming reservations.
 - **Disable** takes a key out of use. If it has upcoming reservations, Lab Mango asks before it cancels them.
 
-**Recent activity** shows what happened to the keys, and who did it.
+The **Activity** tab shows what happened to the keys, and who did it.

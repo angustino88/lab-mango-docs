@@ -21,6 +21,8 @@ A fix is something an audit found that must be put right.
 3. Select **Mark done**. For a **red tag** (an item that should not be there), choose what happened to it: dispose, move,
    keep or return to its owner.
 
+![The Fixes tab of the 5S page with the owner, due date and status of each fix](../img/five-s-fix.webp)
+
 Someone else verifies it. If it is not right yet, the fix is reopened with the reason.
 
 ## Audit a place that you own

@@ -20,13 +20,17 @@ role gives you.
 
 ## Receive a delivery
 
+![Receiving management with the lines awaiting delivery and how late they are](../img/receiving.webp)
+
 1. Open **Receiving management → Awaiting delivery**. It lists the ordered lines that have not fully arrived, and how late
    they are.
-2. Open the requisition and select **Receive goods**.
+2. Select **Receive** on a line, or open the requisition and select **Receive goods**.
 3. Enter the units you accept and reject on each line. If something is damaged, wrong or different, say what arrived.
    Wrong items and extra units cannot be accepted.
 4. Attach the proof of delivery: the delivery note, a signed receipt or a photo.
 5. Print the record, have it signed, and upload the scan. **Goods receipts** shows which ones still wait for a signature.
+
+![The Receive goods form with the quantities per line and the proof of delivery](../img/receive-goods.webp)
 
 The requisition becomes **Received** when nothing more is expected.
 

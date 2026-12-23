@@ -14,6 +14,8 @@ Bookings longer than 4 hours need approval. As a Lab Coordinator you can see and
 
 Only bookings that are **Reserved** and **Pending** can be decided.
 
+![My bookings with the Creator switch on. Pending bookings have an active green tick and red cross](../img/approve-bookings.webp)
+
 ## Approve or reject
 
 - **Approve** (green tick): confirm in **Approve booking**. The approval becomes **Approved**.

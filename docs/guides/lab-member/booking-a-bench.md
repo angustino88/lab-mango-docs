@@ -23,6 +23,8 @@ title: Booking a bench
 5. If the time is taken, choose one of the **Suggested times**.
 6. Create the booking.
 
+![The Create Booking form with bench, project, booking reason, start, end and suggested times](../img/booking-form.webp)
+
 Two active bookings of the same bench can never overlap.
 
 ## Repeat a booking every week
@@ -56,6 +58,8 @@ Lab Administrators are not limited.
 
 Switch between month, week, day and list views at the top of the calendar; **Today** jumps back to now. The
 calendar also shows bench downtime, such as maintenance windows, so you can plan around it.
+
+![The booking calendar in week view for one bench, with your own bookings in blue and other people’s in pink](../img/booking-calendar.webp)
 
 You see other people's bookings to know when a bench is busy, but you see the booking code only on your own, and only your
 own can be changed by you.

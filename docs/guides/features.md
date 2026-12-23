@@ -16,7 +16,7 @@ and **Lab Finance** are extra roles. See [Roles at a glance](./roles.md).
 |---|---|---|
 | **Dashboard** | See every bench live, filter by status, open a bench to see its hardware and book it ([guide](./lab-member/dashboards.md)) | Everyone |
 | **3D dashboard** | See the same benches on a 3D floor plan, room by room ([guide](./lab-member/dashboards.md#3d-dashboard)) | Everyone |
-| **Leaderboard** | Compare usage by person and by lab, and see your own assessment ([guide](./lab-member/dashboards.md#leaderboard)) | Everyone |
+| **Leaderboard** | Compare usage by person and by bench, and see your own assessment ([guide](./lab-member/dashboards.md#leaderboard)) | Everyone |
 | | See the assessment of any person or bench | Lab Coordinator |
 
 ## Reservations

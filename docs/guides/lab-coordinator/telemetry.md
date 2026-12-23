@@ -14,6 +14,8 @@ station, bench or equipment that they describe.
 | **Device profiles** | Describe how to read a sensor model |
 | **Thresholds** | Decide when a reading becomes a warning or critical |
 
+![Sensors and gateways: one gateway and its devices, where they are installed and their health](../img/telemetry.webp)
+
 ## Add a device
 
 1. Register the gateway PC of the room, if it has none yet.
@@ -33,3 +35,5 @@ with the meter, then ask a Lab Administrator to approve it. To change an approve
 A threshold says when a measurement turns to warning or critical. The most specific one wins: the item's own, then its
 station's, its room's, and last the default. If you remove the default, that measurement no longer warns anywhere without
 its own threshold.
+
+![The Thresholds page with warning and critical limits for humidity, power and temperature](../img/thresholds.webp)

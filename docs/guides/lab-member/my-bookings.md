@@ -12,6 +12,8 @@ title: Managing your bookings
 - **Reset** clears filters and sorting; **Refresh** reloads the list.
 - **New Booking** creates a booking without going through the calendar.
 
+![My bookings: a table with the status, approval, bench and booking code of each booking](../img/my-bookings.webp)
+
 ## Change a booking
 
 1. Select **Edit booking** (the pencil) on the row, or open the booking in the calendar and select the pencil.
@@ -35,14 +37,17 @@ are kept.
 
 ## Rejected bookings
 
-If a Lab Coordinator rejects your booking, the **Approval** column shows **Rejected**. Hover over it to see who decided.
+If a Lab Coordinator rejects your booking, the **Approval** column shows **Rejected**. The status stays **Reserved**, but you cannot use the
+booking. Hover over it to see who decided.
 Create a new, shorter booking, or talk to that person.
 
 ## Slot alerts
 
-When the bench you want is busy, select **Slot alerts** and add an alert: choose the bench and when you need it. Lab Mango
+When the bench you want is busy, select **Slot alerts**, then **New alert**: choose the bench and when you need it. Lab Mango
 tells you when it frees up in that time, with a link to book. **The slot is not reserved for you**; whoever books first
 gets it.
+
+![The Up next panel with one slot alert and the next free time of the bench](../img/slot-alerts.webp#small)
 
 You can also follow one booking: open someone else's booking in the calendar and select **Notify me when it ends**. You get one alert when it is
 about to end, finishes early or is cancelled.
