@@ -1,11 +1,11 @@
 ---
 sidebar_position: 7
-title: Support desk
+title: Service Desk
 ---
 
-# Support desk
+# Service Desk
 
-Coordinators are **support agents**. You see **all** tickets, not only your own.
+Coordinators are **support agents**. In **Service Desk** you see **all** tickets, not only your own.
 
 ## Work a ticket
 

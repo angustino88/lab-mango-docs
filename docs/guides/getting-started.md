@@ -23,14 +23,15 @@ The left menu groups the pages. Everyone sees:
 | Menu | What it shows |
 |---|---|
 | **Dashboard** | Live overview of the lab: bench activity, bookings and resource status |
-| **3D Dashboard** | The lab rooms in 3D; pick a room to see its stations and benches |
+| **3D dashboard** | The lab rooms in 3D; pick a room to see its stations and benches |
 | **Leaderboard** | Bench usage rankings and weekly usage heatmaps |
-| **Booking Calendar** | Book a bench and see bookings by day, week or month |
-| **My Bookings** | The bookings you created: change, cancel, follow approval |
-| **Support tickets** | Ask the lab team for help and follow your requests |
+| **Booking calendar** | Book a bench and see bookings by day, week or month |
+| **My bookings** | The bookings you created: change, cancel, follow approval |
+| **Get started** | Short guided tours of the app |
+| **Service Desk** | Ask the lab team for help and follow your requests |
 
-Coordinators and admins also see **Spaces**, **Equipment**, **Finance** and **Insights**. See the
-[coordinator guide](./lab-coordinator/index.md).
+Coordinators and admins see more pages, such as **Spaces**, **Equipment** and **Requisition management**. See the
+[coordinator guide](./lab-coordinator/index.md), or [Features](./features.md) for every page and who can use it.
 
 In the header:
 
@@ -52,5 +53,5 @@ Lab Mango uses the same colours for statuses everywhere, so you can read a page 
 
 ## Get help
 
-- Something in the lab is broken or you need equipment: create a [support ticket](./lab-user/support-tickets.md).
+- Something in the lab is broken or you need equipment: create a ticket in the [Service Desk](./lab-user/support-tickets.md).
 - A question about how Lab Mango works: check the [FAQ](./faq.md), then ask your lab coordinator.

@@ -5,7 +5,7 @@ title: Managing your bookings
 
 # Managing your bookings
 
-**My Bookings** lists every booking you created.
+**My bookings** lists every booking you created.
 
 - Search by status, bench name, booking code and more.
 - Filter columns such as **Status** and **Approval**.
@@ -15,7 +15,7 @@ title: Managing your bookings
 ## Change a booking
 
 1. Select the **Edit** (pencil) icon on the row, or open the booking in the calendar and select the pencil.
-2. Change the times, bench, project or reason in **Update Booking**.
+2. Change the times, bench, project or reason in **Update booking**.
 3. Select **Save**.
 
 Completed, expired and cancelled bookings cannot be changed.
@@ -26,7 +26,7 @@ If the new duration is longer than 4 hours, the booking needs approval again and
 
 ## Cancel a booking
 
-Open **Update Booking**, set **Status** to **Cancelled**, add a reason, and save. Cancel as early as you can so the
+Open **Update booking**, set **Status** to **Cancelled**, add a reason, and save. Cancel as early as you can so the
 bench is free for someone else.
 
 ## Rejected bookings

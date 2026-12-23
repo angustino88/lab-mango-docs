@@ -17,14 +17,14 @@ const guides: Card[] = [
   {
     title: 'Lab coordinator',
     audience: 'Coordinators',
-    body: 'Approve bookings, keep spaces and equipment up to date, track finance, run the support desk.',
+    body: 'Approve bookings, keep spaces and equipment up to date, raise requisitions, run the Service Desk.',
     to: '/guides/lab-coordinator',
     cta: 'Coordinator guide',
   },
   {
     title: 'Lab admin',
     audience: 'Admins',
-    body: 'Decide who holds which role, keep access right, configure the support desk.',
+    body: 'Decide who holds which role, keep access right, configure the Service Desk.',
     to: '/guides/lab-admin',
     cta: 'Admin guide',
   },

@@ -8,15 +8,27 @@ title: Roles and access
 ## How a person gets a role
 
 1. People are members of company **URS groups** (User Rights Service). URS is the source of truth.
-2. In Lab Mango, each URS group is linked to one **Labs role**: `admin`, `coord` (coordinator), `user`, or no
-   role.
+2. In Lab Mango, each URS group is linked to one **Labs role**: Lab Administrator (`admin`), Lab Coordinator (`coord`),
+   Lab Member (`member`, called *lab user* in these guides), one of the [extra roles](#extra-roles), or no role.
 3. A scheduled sync copies URS membership into Lab Mango. New members get an account automatically. Members who
    are in no group any more are deactivated.
-4. A person's roles are the roles of all their groups. Roles include the lower ones: **admin > coordinator >
-   user**. Superusers hold every role.
+4. A person's roles are the roles of all their groups. Main roles include the lower ones: **admin > coordinator >
+   user**. Superusers can do everything.
 
 Lab Mango denies by default: a person with no mapped group has no role and cannot change anything. Roles are read
 on every request, so a change applies on the person's next request, with no new sign-in needed.
+
+## Extra roles
+
+Two extra roles each add one duty. No main role includes them, not even admin.
+
+| Extra role | Adds |
+|---|---|
+| **Lab Finance** | Expenses and the finance report |
+| **Lab Storekeeper** | Seeing every requisition that has been sent, and recording its deliveries and loan returns |
+
+An extra role only counts for someone who is also a coordinator or an admin. A person gets it from a URS group, or a
+superuser adds it on their user page in Django admin. The URS sync never changes roles added that way.
 
 ## Give someone access
 
@@ -62,6 +74,7 @@ Django admin under **Role audit events**.
 | Symptom | Likely cause |
 |---|---|
 | Can sign in but cannot book | The person is in no group with a Labs role. Check the user's Labs roles in Django admin |
-| A coordinator sees **Access denied (403)** on Spaces | Their group is mapped to `user`, or the group is inactive |
+| A coordinator sees **Access denied (403)** on Spaces | Their group is mapped to `member`, or the group is inactive |
 | A new team member has no account yet | They were added to URS after the last sync. Run a sync for that group |
+| An admin or coordinator does not see **Expenses** or **Finance report** | They do not have the extra role Lab Finance. See [Extra roles](#extra-roles) |
 | Someone left but still has access | Their URS group still lists them, or the last sync of that group failed |

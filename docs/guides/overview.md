@@ -51,7 +51,7 @@ Two extra roles can be added to a coordinator or an admin. Being an admin does *
 | Extra role | Adds |
 |---|---|
 | **Lab Finance** | Expenses and the finance report |
-| **Lab Storekeeper** | Recording deliveries and loan returns for requisitions |
+| **Lab Storekeeper** | Recording deliveries and loan returns for every requisition that has been sent |
 
 Roles come from your company user groups. See [Roles and access](./lab-admin/roles-and-access.md).
 

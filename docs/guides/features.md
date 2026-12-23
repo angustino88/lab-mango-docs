@@ -52,11 +52,12 @@ Everything in the Lab Mango menu, grouped as in the app, with who can use it. Yo
 
 | Page | What you can do | Who |
 |---|---|---|
-| **Requisition management** | Raise a requisition, share it, and follow it from draft to delivery | Coordinators |
-| | Approve or reject requisitions, except your own | Admins |
-| **Receiving management** | Record deliveries, delivery evidence and loan returns | Lab Storekeeper |
-| **Expenses** | Record lab costs, including recurring ones | Lab Finance |
-| **Finance report** | See cash flow, commitments and spending by period | Lab Finance |
+| **Requisition management** | Raise a requisition, share it, and follow it from draft to delivery ([guide](./lab-coordinator/finance.md#requisition-management)) | Coordinators |
+| | Approve or reject requisitions when asked, except your own | Admins |
+| **Receiving management** | Record deliveries and loan returns for your own and shared requisitions ([guide](./lab-coordinator/finance.md#receiving-management)) | Coordinators |
+| | Do the same for every requisition that has been sent | Lab Storekeeper |
+| **Expenses** | Record lab costs, including recurring ones ([guide](./lab-coordinator/finance.md#expenses)) | Lab Finance |
+| **Finance report** | See cash flow, commitments and spending by period ([guide](./lab-coordinator/finance.md#finance-report)) | Lab Finance |
 
 ## Support
 
@@ -65,11 +66,12 @@ Everything in the Lab Mango menu, grouped as in the app, with who can use it. Yo
 | **Get started** | Take short guided tours of the app that match your role | Everyone |
 | **Service Desk** | Report a fault or ask for something, and follow your tickets ([guide](./lab-user/support-tickets.md)) | Everyone |
 | | Handle all tickets, log support time and see reports ([guide](./lab-coordinator/support-desk.md)) | Coordinators |
-| | Configure categories, priorities, teams and the ticket workflow ([guide](./lab-admin/support-desk-configuration.md)) | Admins |
+| | Configure how tickets work, outside the app ([guide](./lab-admin/support-desk-configuration.md)) | Admins |
 
 ## Across the app
 
-- **Import from Excel:** admins can load rooms, stations, benches, equipment and licenses from the lab data workbook.
+- **Import from Excel:** admins can load rooms, stations, benches, equipment and licenses from the lab data
+  workbook ([guide](./lab-admin/index.md#import-lab-data-from-excel)).
 - **Notifications:** the bell shows reminders and alerts. Your lab chooses whether to send email and Microsoft Teams
   messages too.
 - **Search:** press **Ctrl K** (**⌘K** on a Mac) to jump to a page by name.

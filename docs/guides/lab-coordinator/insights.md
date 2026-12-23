@@ -1,9 +1,9 @@
 ---
 sidebar_position: 6
-title: Insights
+title: Analytics and monitoring
 ---
 
-# Insights: analytics and monitoring
+# Analytics and monitoring
 
 ## Analytics
 

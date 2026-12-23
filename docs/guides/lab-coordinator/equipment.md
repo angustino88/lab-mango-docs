@@ -47,4 +47,5 @@ Every change is recorded in the unit's history with who changed what and when.
 ## Licenses
 
 **Licenses** tracks software license entitlements and their assignments to equipment or people, including active
-agreements and audit details. Use the Excel import to load a license register.
+agreements and audit details. To load many licenses at once, ask an admin to
+[import them from Excel](../lab-admin/index.md#import-lab-data-from-excel).

@@ -1,11 +1,11 @@
 ---
 sidebar_position: 3
-title: Support desk configuration
+title: Service Desk configuration
 ---
 
-# Support desk configuration
+# Service Desk configuration
 
-Admins configure how the support desk works. Coordinators work tickets; requesters create them.
+Admins configure how the Service Desk works. Coordinators work tickets; requesters create them.
 
 | What | Purpose |
 |---|---|

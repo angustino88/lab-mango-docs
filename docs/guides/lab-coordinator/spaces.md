@@ -17,11 +17,10 @@ is placed on a bench, at a station, in a room, or at an untracked place describe
 
 ## Import from Excel
 
-Mapping, Rooms, Stations, the equipment pages and Licenses have an **Excel import and export** button. Use it to
-load or update many records at once from a workbook. Check the import result: rows with errors are listed and are
-not imported.
+Only **admins** can import or export the lab data workbook. Coordinators do not see the button; ask an admin if you have
+many records to add. See [Import lab data from Excel](../lab-admin/index.md#import-lab-data-from-excel).
 
 ## Tips
 
 - Keep names and SKUs consistent; they appear in bookings, dashboards and reports.
-- Moving a bench to another station changes where its bookings show on the 3D Dashboard.
+- Moving a bench to another station changes where its bookings show on the 3D dashboard.

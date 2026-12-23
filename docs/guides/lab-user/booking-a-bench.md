@@ -7,7 +7,7 @@ title: Booking a bench
 
 ## Create a booking
 
-1. Open **Booking Calendar** in the left menu.
+1. Open **Booking calendar** in the left menu.
 2. Under **Benches**, choose the benches to show. **Quick picks** offers **My benches** (benches you have booked
    before) and **All**.
 3. Either drag across a free time range in the calendar, or select **New Booking**.

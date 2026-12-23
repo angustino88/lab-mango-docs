@@ -6,7 +6,8 @@ title: FAQ
 # Frequently asked questions
 
 ### I can sign in but I see "Access denied (403)".
-The page needs a role you do not have. Spaces, Equipment, Finance and Insights are for coordinators and admins.
+The page needs a role you do not have. For example, Spaces and Equipment are for coordinators and admins, and Expenses
+needs the extra role Lab Finance. [Features](./features.md) shows who can use each page.
 If you think you should have access, ask your lab admin to check your group ([Roles and access](./lab-admin/roles-and-access.md)).
 
 ### Why does my booking say "Pending"?
@@ -28,4 +29,4 @@ Two active bookings for one bench can never overlap. Pick another time or anothe
 Role changes apply on your next request. Reload the page. If the menu is still wrong, sign out and in again.
 
 ### Where do I report a broken instrument or bench?
-Create a [support ticket](./lab-user/support-tickets.md) and link the resource, so its history shows the incident.
+Create a ticket in the [Service Desk](./lab-user/support-tickets.md) and link the resource, so its history shows the incident.
