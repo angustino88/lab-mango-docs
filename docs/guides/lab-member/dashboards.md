@@ -12,8 +12,8 @@ The **Dashboard** shows every bench live.
 - The **status chips** count the benches that are **Free**, **Active**, **Inactive**, **Maintenance** and **Offline**.
   Select one to show only those benches.
 - **Up next** shows your coming bookings and your slot alerts.
-- **Favorites** shows only the benches with a star. At the moment only Lab Coordinators and Lab Administrators can save a
-  star. If a Lab Member selects it, Lab Mango refuses the change.
+- **Favorites** shows only the benches with a star. Select the star next to a bench to add or remove it. Only you see your
+  stars.
 - Select a row to see the bench's hardware and book it.
 
 ![The Dashboard: status chips with counts, the Up next row and the live table of benches](../img/dashboard.webp)
