@@ -3,119 +3,51 @@
  * Sync developer documentation into the docs site.
  *
  * Engineering docs stay next to the code that they describe, in their own repository. This script copies
- * them into docs/developer/{frontend,backend}/ (gitignored) on every `npm run start` and `npm run build`,
- * so the site always shows what the repositories say. Nobody edits the copies.
+ * them into docs/developer/<key>/ (gitignored) on every `npm run start` and `npm run build`, so the site
+ * always shows what the repositories say. Nobody edits the copies.
  *
- *   frontend  checkout at FRONTEND_DIR (default: ../beauty, a clone next to this repository)
- *   backend   checkout at BACKEND_DIR  (default: ../lab-mango)
- *
- * FRONTEND_REPO / BACKEND_REPO ("owner/name") and *_REF only build the GitHub links ("Edit this page",
- * links to code). CI sets them from the organization the workflow runs in.
+ * sources.json lists the repositories and which of their files are pages. lib/sources.mjs finds the checkouts.
  *
  * For every copied page it:
- *   - maps the source path to a readable site path (see backendDestination / frontendDestination);
- *   - rewrites relative links: to another copied page -> the copy; to code or any other file -> GitHub;
+ *   - maps the source path to a readable site path (`pages` in sources.json);
+ *   - rewrites links: to another copied page, also of another repository -> the copy; to code or any other
+ *     file -> the git server;
  *   - copies referenced images next to the page;
  *   - adds front matter: "Edit this page" points at the source file, and a stable sidebar label.
+ *
+ * It also writes docs/developer/repositories.md: every repository, its address and the synced commit.
  *
  * No dependencies: plain Node >= 20.
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import {
+  destinationOf,
+  fetchedDir,
+  loadConfig,
+  repoLink,
+  siteDir,
+  sourceCommit,
+  sourceDir,
+  sourceRef,
+} from './lib/sources.mjs';
 
-const siteDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const workspace = path.resolve(siteDir, '..');
 const outRoot = path.join(siteDir, 'docs', 'developer');
 
 const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp']);
 
-const sources = [
-  {
-    key: 'frontend',
-    label: 'Frontend',
-    position: 3,
-    description: 'React/TypeScript app: setup, design system and conventions. Synced from the frontend repository.',
-    root: path.resolve(process.env.FRONTEND_DIR || path.join(workspace, 'beauty')),
-    repo: process.env.FRONTEND_REPO || 'angustino88/beauty',
-    ref: process.env.FRONTEND_REF || 'main',
-    include: (rel) => rel === 'README.md' || (rel.startsWith('docs/') && rel.endsWith('.md')),
-    destination: frontendDestination,
-  },
-  {
-    key: 'backend',
-    label: 'Backend',
-    position: 4,
-    description:
-      'Django backend: architecture, conventions, API standards, feature specs and decisions. Synced from the lab-mango repository.',
-    root: path.resolve(process.env.BACKEND_DIR || process.env.LAB_MANGO_DIR || path.join(workspace, 'lab-mango')),
-    repo: process.env.BACKEND_REPO || 'angustino88/lab-mango',
-    ref: process.env.BACKEND_REF || 'main',
-    include: (rel) =>
-      rel === 'README.md' ||
-      rel === 'AGENTS.md' ||
-      (rel.startsWith('docs/') && rel.endsWith('.md')) ||
-      (rel.startsWith('core/') && /\/docs\/[^/]+\.md$/.test(rel)) ||
-      /^\.github\/instructions\/[^/]+\.instructions\.md$/.test(rel) ||
-      /^packages\/[^/]+\/README\.md$/.test(rel),
-    destination: backendDestination,
-  },
-];
-
-// ---------------------------------------------------------------------------------------------------------
-// Path mapping. Returns a path relative to the source's output folder, or null to skip the file.
-
-function frontendDestination(rel) {
-  if (rel === 'README.md') return 'getting-started.md';
-  return slugPath(rel.replace(/^docs\//, ''));
-}
-
-function backendDestination(rel) {
-  if (rel === 'README.md') return 'getting-started.md';
-  if (rel === 'AGENTS.md') return 'engineering-rules/index.md';
-  const instruction = rel.match(/^\.github\/instructions\/([^/]+)\.instructions\.md$/);
-  if (instruction) return `engineering-rules/${slug(instruction[1])}.md`;
-  const pkg = rel.match(/^packages\/([^/]+)\/README\.md$/);
-  if (pkg) return `packages/${slug(pkg[1])}.md`;
-  if (rel.startsWith('docs/')) return slugPath(rel.slice('docs/'.length));
-  if (rel.startsWith('core/')) {
-    // core/labs/features/bench_bookings/docs/spec.md -> features/labs/bench-bookings/spec.md
-    // core/labs/models/docs/x.md                      -> features/labs/models/x.md
-    const parts = rel.split('/').slice(1).filter((p) => p !== 'features' && p !== 'docs');
-    return slugPath(['features', ...parts].join('/'));
+const { links, sources } = loadConfig();
+for (const source of sources) {
+  source.root = sourceDir(source).dir;
+  source.missing = !fs.existsSync(source.root) || !fs.statSync(source.root).isDirectory();
+  source.ref = sourceRef(source, source.root);
+  source.map = new Map(); // repo-relative source -> output-relative destination
+  if (source.missing) continue;
+  for (const rel of walk(source.root)) {
+    const dest = destinationOf(source, rel);
+    if (dest) source.map.set(rel, dest);
   }
-  return null;
 }
-
-const slug = (s) => s.replace(/_/g, '-').toLowerCase();
-// URL-friendly path: README.md -> index.md (folder landing page), DESIGN_SYSTEM.md -> design-system.md.
-const slugPath = (p) => indexName(p).split('/').map(slug).join('/');
-const indexName = (p) => p.replace(/(^|\/)README\.md$/i, '$1index.md');
-
-// Folder labels in the sidebar. Anything not listed is humanised from the folder name.
-const CATEGORY_LABELS = {
-  'backend/features': 'Feature specs',
-  'backend/engineering-rules': 'Engineering rules',
-  'backend/architecture': 'Architecture',
-  'backend/architecture/decisions': 'Decisions (ADRs)',
-  'backend/api': 'API standards',
-  'backend/conventions': 'Conventions',
-  'backend/proposals': 'Proposals',
-  'backend/agent-platform': 'Agent platform',
-  'backend/ai-team': 'AI team',
-  'backend/packages': 'Packages',
-};
-const CATEGORY_POSITIONS = {
-  'backend/architecture': 1,
-  'backend/conventions': 2,
-  'backend/api': 3,
-  'backend/features': 4,
-  'backend/engineering-rules': 5,
-  'backend/agent-platform': 6,
-  'backend/proposals': 7,
-  'backend/ai-team': 8,
-  'backend/packages': 9,
-};
 
 // ---------------------------------------------------------------------------------------------------------
 
@@ -132,8 +64,66 @@ function walk(root, dir = '') {
 
 const posix = path.posix;
 
-function githubUrl(source, repoRel, isDir) {
-  return `https://github.com/${source.repo}/${isDir ? 'tree' : 'blob'}/${source.ref}/${repoRel}`;
+function serverUrl(source, repoRel, isDir) {
+  return repoLink(links, isDir ? 'folder' : 'file', source.url, source.ref, repoRel);
+}
+
+/**
+ * Splits a full URL to a file or folder in one of the synced repositories, at its current or a former address.
+ * Null for issues, pull requests, other branches and every other URL. `rel` is '' for the repository itself.
+ */
+function parseRepoUrl(url) {
+  const [address, anchor = ''] = url.split(/(?=#)/);
+  for (const source of sources) {
+    const base = [source.url, ...source.formerUrls].find((u) => address === u || address.startsWith(`${u}/`));
+    if (!base) continue;
+    const rest = address.slice(base.length).replace(/\/$/, '');
+    if (!rest) return { source, rel: '', isDir: true, anchor };
+    const file = rest.match(/^\/(?:-\/)?(blob|tree|src\/branch)\/(.+)$/);
+    if (!file || !file[2].startsWith(`${source.ref}/`)) return null;
+    return { source, rel: decodeURI(file[2].slice(source.ref.length + 1)), isDir: file[1] === 'tree', anchor };
+  }
+  return null;
+}
+
+/** A full URL to a synced repository becomes a link to the copied page, or to the file at the current address. */
+function resolveRepoUrl(url, fromDir) {
+  const link = parseRepoUrl(url);
+  if (!link) return null;
+  const { source, rel, isDir, anchor } = link;
+  const mapped = source.map.get(rel) || source.map.get(posix.join(rel, 'README.md'));
+  if (mapped) return sitePath(source, mapped, fromDir) + anchor;
+  return rel ? serverUrl(source, rel, isDir) + anchor : source.url;
+}
+
+/**
+ * Links in a source's pages to files that do not exist, as "file: target". Docusaurus cannot find these: on the
+ * site they are links to the git server.
+ */
+function findBrokenLinks(source, root) {
+  const broken = new Set();
+  for (const file of walk(root).filter((rel) => destinationOf(source, rel))) {
+    rewriteLinks(stripFrontMatter(fs.readFileSync(path.join(root, file), 'utf8')), (target) => {
+      let linked = null;
+      if (/^https?:/i.test(target)) {
+        const link = parseRepoUrl(target);
+        if (link && !link.source.missing) linked = path.join(link.source.root, link.rel);
+      } else if (!/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(target)) {
+        const rel = decodeURI(target.split('#')[0]);
+        const repoRel = posix.normalize(rel.startsWith('/') ? rel.slice(1) : posix.join(posix.dirname(file), rel));
+        if (!repoRel.startsWith('..')) linked = path.join(root, repoRel);
+      }
+      if (linked && !fs.existsSync(linked)) broken.add(`${file}: ${target}`);
+      return null;
+    });
+  }
+  return broken;
+}
+
+/** Relative link from a folder under docs/developer/ to a copied page. */
+function sitePath(source, dest, fromDir) {
+  const relative = posix.relative(fromDir, `${source.key}/${dest}`);
+  return relative.startsWith('.') ? relative : `./${relative}`;
 }
 
 /** Remove a leading YAML front matter block (e.g. Copilot `applyTo:`), which means nothing on the site. */
@@ -209,19 +199,13 @@ function syncSource(source) {
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
 
-  if (!fs.existsSync(source.root) || !fs.statSync(source.root).isDirectory()) {
+  if (source.missing) {
     writePlaceholder(source, outDir);
     console.warn(`[sync-docs] ${source.key}: ${source.root} not found; wrote a placeholder page.`);
-    return { pages: 0, missing: true };
+    return;
   }
 
-  const files = walk(source.root).filter(source.include);
-  const map = new Map(); // repo-relative source -> output-relative destination
-  for (const rel of files) {
-    const dest = source.destination(rel);
-    if (dest) map.set(rel, dest);
-  }
-
+  const { map } = source;
   const destinations = new Set(map.values());
   let externalLinks = 0;
 
@@ -231,7 +215,8 @@ function syncSource(source) {
     const destDir = posix.dirname(destRel);
 
     const body = rewriteLinks(raw, (target, isImage) => {
-      if (/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(target)) return null; // absolute URL, mailto:, in-page anchor
+      if (/^https?:/i.test(target)) return isImage ? null : resolveRepoUrl(target, posix.join(source.key, destDir));
+      if (/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(target)) return null; // mailto:, in-page anchor
       const hashAt = target.indexOf('#');
       const pathPart = decodeURI(hashAt >= 0 ? target.slice(0, hashAt) : target);
       const anchor = hashAt >= 0 ? target.slice(hashAt) : '';
@@ -263,7 +248,7 @@ function syncSource(source) {
       }
 
       externalLinks += 1;
-      return githubUrl(source, cleanRel, isDir) + anchor;
+      return serverUrl(source, cleanRel, isDir) + anchor;
     });
 
     // Inside a feature folder: the specification first, then the architecture, then the rest by name.
@@ -273,14 +258,14 @@ function syncSource(source) {
       `sidebar_label: ${yamlString(sidebarLabel(destRel, raw))}`,
       ...(destRel.startsWith('features/') && featureOrder ? [`sidebar_position: ${featureOrder}`] : []),
       ...(destRel === 'getting-started.md' ? ['sidebar_position: 0'] : []),
-      `custom_edit_url: ${yamlString(`https://github.com/${source.repo}/edit/${source.ref}/${rel}`)}`,
+      `custom_edit_url: ${yamlString(repoLink(links, 'edit', source.url, source.ref, rel))}`,
       `description: ${yamlString(`Synced from ${source.repo}/${rel}`)}`,
       ...(firstHeading(raw) ? [] : [`title: ${yamlString(humanise(posix.basename(rel)))}`]),
       '---',
       '',
     ].join('\n');
     const note =
-      `:::note[Synced page]\nCopied from [\`${rel}\`](${githubUrl(source, rel, false)}) in \`${source.repo}\`. ` +
+      `:::note[Synced page]\nCopied from [\`${rel}\`](${serverUrl(source, rel, false)}) in \`${source.repo}\`. ` +
       'Edit it there; this site updates after the change is merged.\n:::\n\n';
 
     // The note goes right after the page's H1 so the H1 stays the page title.
@@ -300,9 +285,8 @@ function syncSource(source) {
 
   writeCategories(source, outDir, destinations);
   console.log(
-    `[sync-docs] ${source.key}: ${map.size} pages from ${source.root} (${externalLinks} links point to GitHub).`,
+    `[sync-docs] ${source.key}: ${map.size} pages from ${source.root} (${externalLinks} links point to the git server).`,
   );
-  return { pages: map.size, missing: false };
 }
 
 function writeCategories(source, outDir, destinations) {
@@ -315,18 +299,18 @@ function writeCategories(source, outDir, destinations) {
     }
   }
   for (const dir of dirs) {
-    const key = dir ? `${source.key}/${dir}` : source.key;
+    const section = source.sections[dir] || {};
     const hasIndex = destinations.has(dir ? `${dir}/index.md` : 'index.md');
     const category = {
-      label: dir ? CATEGORY_LABELS[key] || humanise(posix.basename(dir)) : source.label,
-      ...(dir ? (CATEGORY_POSITIONS[key] ? { position: CATEGORY_POSITIONS[key] } : {}) : { position: source.position }),
+      label: dir ? section.label || humanise(posix.basename(dir)) : source.label,
+      ...(dir ? (section.position ? { position: section.position } : {}) : { position: source.position }),
       collapsed: true,
       link: hasIndex
         ? null
         : {
             type: 'generated-index',
             // Folder URL (e.g. /developer/backend/features/), so pages can link to a folder.
-            slug: `/developer/${key}/`,
+            slug: `/developer/${dir ? `${source.key}/${dir}` : source.key}/`,
             ...(dir ? {} : { title: `${source.label} developer docs`, description: source.description }),
           },
     };
@@ -349,16 +333,69 @@ function writePlaceholder(source, outDir) {
       '',
       `This build could not find the \`${source.repo}\` checkout at \`${source.root}\`, so its pages are missing.`,
       '',
-      `Locally, clone it next to this repository or set \`${source.key.toUpperCase()}_DIR\`, then run \`npm run sync\`.`,
+      `Locally, run \`npm run fetch\`, or clone it next to this repository, then run \`npm run sync\`.`,
       'See [How docs are synced](../docs-workflow.md).',
       '',
     ].join('\n'),
   );
 }
 
+/** Which repositories the site is built from, so names and addresses are written nowhere else. */
+function writeRepositoriesPage() {
+  const rows = sources.map((source) => {
+    const commit = source.missing ? null : sourceCommit(source.root);
+    const start = source.map.get('README.md');
+    return [
+      start ? `[${source.label}](${sitePath(source, start, '')})` : source.label,
+      `[\`${source.repo}\`](${source.url})`,
+      `\`${source.ref}\``,
+      commit ? `\`${commit.sha.slice(0, 12)}\` (${commit.date})` : 'Not synced',
+      source.description,
+    ].join(' | ');
+  });
+  fs.writeFileSync(
+    path.join(outRoot, 'repositories.md'),
+    [
+      '---',
+      'sidebar_position: 1.7',
+      'title: Repositories',
+      'custom_edit_url: null',
+      '---',
+      '',
+      '# Repositories',
+      '',
+      'The repositories that this site is built from, and the commit that each part of the site shows. This page is',
+      'generated on every build from `sources.json`; see [How docs are synced](./docs-workflow.md).',
+      '',
+      '| Part | Repository | Branch | Synced commit | What it is |',
+      '|---|---|---|---|---|',
+      ...rows.map((row) => `| ${row} |`),
+      '',
+    ].join('\n'),
+  );
+}
+
 fs.mkdirSync(outRoot, { recursive: true });
-const results = sources.map(syncSource);
-if (process.env.DOCS_REQUIRE_ALL === '1' && results.some((r) => r.missing)) {
+sources.forEach(syncSource);
+writeRepositoriesPage();
+
+// A broken link fails only the pull request that adds it (DOCS_SOURCE), compared with the default branch that
+// fetch-sources cloned. Older ones are warnings, so they stop neither the site nor unrelated pull requests.
+let newBrokenLinks = 0;
+for (const source of sources.filter((s) => !s.missing)) {
+  const checked = source.key === process.env.DOCS_SOURCE;
+  const before = checked && fs.existsSync(fetchedDir(source)) ? findBrokenLinks(source, fetchedDir(source)) : new Set();
+  for (const link of findBrokenLinks(source, source.root)) {
+    const isNew = checked && !before.has(link);
+    if (isNew) newBrokenLinks += 1;
+    console.warn(`[sync-docs] ${source.key}: ${isNew ? 'NEW broken link' : 'broken link'} in ${link}`);
+  }
+}
+if (newBrokenLinks && process.env.DOCS_REQUIRE_ALL === '1') {
+  console.error(`[sync-docs] This branch adds ${newBrokenLinks} broken link(s), marked NEW above.`);
+  process.exit(1);
+}
+if (process.env.DOCS_REQUIRE_ALL === '1' && sources.some((source) => source.missing)) {
   console.error('[sync-docs] DOCS_REQUIRE_ALL=1 and a source repository is missing.');
   process.exit(1);
 }

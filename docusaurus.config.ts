@@ -1,6 +1,7 @@
 import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import { loadConfig, repoLink } from './scripts/lib/sources.mjs';
 
 // The site runs on its own server (see README.md). Set these at build time per environment.
 const siteUrl = process.env.DOCS_SITE_URL || 'http://localhost:3001';
@@ -8,11 +9,10 @@ const baseUrl = process.env.DOCS_BASE_URL || '/';
 // "Open Lab Mango" in the navbar. Hidden when not set.
 const appUrl = process.env.DOCS_APP_URL;
 
-// This repository, for "Edit this page" on hand-written pages. CI sets it to github.repository.
-const docsRepo = process.env.DOCS_REPO || 'angustino88/lab-mango-docs';
 // CI sets DOCS_REQUIRE_ALL=1: every source must be synced and every link must resolve.
-// Locally, a missing lab-mango checkout only warns, so frontend-only work still builds.
+// Locally, a missing checkout only warns, so work on one part still builds.
 const strict = process.env.DOCS_REQUIRE_ALL === '1';
+const repos = loadConfig();
 
 const config: Config = {
   title: 'Lab Mango Docs',
@@ -66,7 +66,7 @@ const config: Config = {
           routeBasePath: '/',
           sidebarPath: './sidebars.ts',
           // Synced pages set custom_edit_url to their source repository; hand-written pages edit here.
-          editUrl: `https://github.com/${docsRepo}/edit/main/`,
+          editUrl: ({ docPath }) => repoLink(repos.links, 'edit', repos.docsRepoUrl, 'main', `docs/${docPath}`),
           showLastUpdateTime: false,
         },
         blog: false,

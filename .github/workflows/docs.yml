@@ -1,16 +1,16 @@
 name: docs
 
 # Builds the Lab Mango docs site: guides from this repository plus developer docs synced from the
-# frontend and backend repositories. On main it publishes a container image that serves the site.
+# repositories in sources.json. On main it publishes a container image that serves the site.
 # See docs/developer/docs-workflow.md.
 on:
   pull_request:
   push:
     branches: [main]
-  # Sent by the frontend and backend repositories when their docs change on main.
+  # Sent by a source repository when its docs change on main (.github/actions/docs-source).
   repository_dispatch:
-    types: [frontend-docs-updated, backend-docs-updated]
-  # Fallback in case a dispatch is missed.
+    types: [source-docs-updated]
+  # Fallback in case a dispatch is missed. GitHub may start it hours late.
   schedule:
     - cron: "17 2 * * *"
   workflow_dispatch:
@@ -23,14 +23,10 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Repository names default to the same owner as this repository, so the workflow keeps working
-  # after the repositories move to an organization. Override with repository variables if needed.
-  FRONTEND_REPO: ${{ vars.FRONTEND_REPO || format('{0}/beauty', github.repository_owner) }}
-  BACKEND_REPO: ${{ vars.BACKEND_REPO || format('{0}/lab-mango', github.repository_owner) }}
-  IMAGE: ghcr.io/${{ github.repository }}
+  # Another registry: set the variable DOCS_REGISTRY and the secrets REGISTRY_USERNAME and REGISTRY_PASSWORD.
+  REGISTRY: ${{ vars.DOCS_REGISTRY || 'ghcr.io' }}
+  IMAGE: ${{ vars.DOCS_REGISTRY || 'ghcr.io' }}/${{ github.repository }}
 
-# The source repositories are public, so the built-in token can read them. If they become private, set the
-# secret SOURCE_REPOS_READ_TOKEN: the built-in token only reaches this repository and public ones.
 jobs:
   build:
     name: Sync and build
@@ -41,33 +37,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: docs
-
-      - name: Check out frontend
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ env.FRONTEND_REPO }}
-          ref: main
-          token: ${{ secrets.SOURCE_REPOS_READ_TOKEN || github.token }}
-          path: beauty
-          sparse-checkout: |
-            README.md
-            docs
-
-      - name: Check out backend
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ env.BACKEND_REPO }}
-          ref: main
-          token: ${{ secrets.SOURCE_REPOS_READ_TOKEN || github.token }}
-          path: lab-mango
-          # core/ is checked out whole: the sync needs the code files that docs link to.
-          sparse-checkout: |
-            README.md
-            AGENTS.md
-            docs
-            core
-            packages
-            .github/instructions
 
       - uses: actions/setup-node@v4
         with:
@@ -83,12 +52,20 @@ jobs:
         working-directory: docs
         run: npm run typecheck
 
+      - name: Test
+        working-directory: docs
+        run: npm test
+
+      # The source repositories are public. If they become private, set the secret SOURCE_REPOS_READ_TOKEN.
+      - name: Fetch the source repositories
+        working-directory: docs
+        env:
+          SOURCE_REPOS_READ_TOKEN: ${{ secrets.SOURCE_REPOS_READ_TOKEN }}
+        run: npm run fetch
+
       - name: Build (fails on any broken link or missing source)
         working-directory: docs
         env:
-          FRONTEND_DIR: ${{ github.workspace }}/beauty
-          BACKEND_DIR: ${{ github.workspace }}/lab-mango
-          DOCS_REPO: ${{ github.repository }}
           DOCS_REQUIRE_ALL: "1"
           DOCS_SITE_URL: ${{ vars.DOCS_SITE_URL || 'http://localhost:3001' }}
           DOCS_APP_URL: ${{ vars.DOCS_APP_URL }}
@@ -122,9 +99,9 @@ jobs:
 
       - uses: docker/login-action@v3
         with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          registry: ${{ env.REGISTRY }}
+          username: ${{ secrets.REGISTRY_USERNAME || github.actor }}
+          password: ${{ secrets.REGISTRY_PASSWORD || secrets.GITHUB_TOKEN }}
 
       - name: Build and push
         working-directory: ctx
@@ -137,3 +114,20 @@ jobs:
       # Rolling the new image out on the docs server is environment-specific: add it here
       # (for example a webhook, `kubectl set image`, or a pull on the host), or let the host
       # poll :latest. See "Deploy" in README.md.
+
+  # Nobody watches a nightly run: a failure opens an issue, and the next good build closes it.
+  report:
+    name: Report the result
+    needs: [build, image]
+    if: always() && !contains(needs.*.result, 'cancelled') && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/forge.mjs report "$RESULT"
+        env:
+          RESULT: ${{ contains(needs.*.result, 'failure') && 'failure' || 'success' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,52 @@
+name: Docs source
+description: >-
+  The docs step of a source repository. On a pull request it builds the docs site with that branch, so a broken link
+  fails there. Otherwise it asks the docs repository to rebuild. Both repositories must be checked out.
+
+inputs:
+  source:
+    description: Key of the calling repository in sources.json
+    required: true
+  source-dir:
+    description: Folder of the calling repository's checkout
+    default: source
+  docs-repo:
+    description: The docs repository as owner/name
+    required: true
+  dispatch-token:
+    description: Token that may write to the docs repository. Without it the change waits for the nightly build
+    default: ""
+  read-token:
+    description: Token that can read every source repository. Only needed if they are private
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+
+    - name: Build the site with this branch
+      if: github.event_name == 'pull_request'
+      shell: bash
+      working-directory: ${{ github.action_path }}/../../..
+      env:
+        DOCS_SOURCE: ${{ inputs.source }}
+        DOCS_SOURCE_DIR: ${{ github.workspace }}/${{ inputs.source-dir }}
+        SOURCE_REPOS_READ_TOKEN: ${{ inputs.read-token }}
+        DOCS_REQUIRE_ALL: "1"
+      run: |
+        npm ci
+        npm run fetch
+        npm run build
+
+    - name: Ask the docs repository to rebuild
+      if: github.event_name != 'pull_request'
+      shell: bash
+      working-directory: ${{ github.action_path }}/../../..
+      env:
+        DOCS_SOURCE: ${{ inputs.source }}
+        DOCS_REPO: ${{ inputs.docs-repo }}
+        DOCS_DISPATCH_TOKEN: ${{ inputs.dispatch-token }}
+      run: node scripts/forge.mjs notify
