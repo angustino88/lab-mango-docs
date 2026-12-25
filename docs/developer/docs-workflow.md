@@ -65,7 +65,7 @@ not exist. Such links that were there before are listed as warnings in every bui
 | Secret | Repository | Needs |
 |---|---|---|
 | `DOCS_DISPATCH_TOKEN` | every source repository | **Contents: read and write** on the docs repository only |
-| `SOURCE_REPOS_READ_TOKEN` | all, only if the repositories are private | **Contents: read** on every source repository |
+| `SOURCE_REPOS_READ_TOKEN` | all, only if the repositories are private or internal | **Contents: read** on every source repository, and on the docs repository |
 
 In an organization, prefer a GitHub App or organization-owned tokens stored as organization secrets over personal
 tokens.
@@ -86,18 +86,30 @@ tokens.
 | All repositories move to another server or owner | Change `git.baseUrl` |
 | They move one at a time | Give each moved one its full address in `url`; when all have moved, change `git.baseUrl` and remove `url` |
 | The docs repository gets another name | Change `docsRepo`, and set the variable `DOCS_REPO` (`owner/name`) in every source repository |
-| The new server builds file links differently | Change `git.links`. GitLab: `{repo}/-/blob/{ref}/{path}`, `{repo}/-/tree/…`, `{repo}/-/edit/…` |
+| The new server builds file links differently | Change `git.links`. GitHub Enterprise Server uses the same links as github.com |
 
 After a move or rename, also add the old address to the source's `formerUrls`, for example
 `"formerUrls": ["https://github.com/owner/old-name"]`. Full links to files at the old address then still work: they are
 rewritten to the copied page or the new address. Links to issues and pull requests stay as they are.
 
-Secrets and variables do not move with a repository. Create them again on the new server, and set `DOCS_REGISTRY`,
-`REGISTRY_USERNAME` and `REGISTRY_PASSWORD` in the docs repository if the image goes to another registry.
+### Move to GitHub Enterprise Server
 
-**If the new server does not run GitHub Actions** (GitLab, for example), the workflow files, the shared action and
-`scripts/forge.mjs` (rebuild request, failure issue) need a replacement for that server. The rest is plain git and
-Node and stays: the new pipeline runs `npm ci`, `npm run fetch` and `npm run build` with `DOCS_REQUIRE_ALL=1`.
+The workflows run there as they are. Before the first run:
+
+1. **`sources.json`:** set `git.baseUrl` to `https://<server>/<organization>` and add the old addresses to
+   `formerUrls`.
+2. **Runner:** the server has no GitHub-hosted runners. Register a Linux runner with git, Docker and Node 20 or later.
+   If its label is not `ubuntu-latest`, set the organization variable `DOCS_RUNNER` to the label.
+3. **Secrets:** they do not move with a repository. Create `DOCS_DISPATCH_TOKEN` and `SOURCE_REPOS_READ_TOKEN` as
+   organization secrets. The second is required there: a workflow's built-in token cannot read another private or
+   internal repository.
+4. **Registry:** set the variable `DOCS_REGISTRY` (for the server's own registry, `containers.<server>`) and the secrets
+   `REGISTRY_USERNAME` and `REGISTRY_PASSWORD`. The server's own registry must be enabled by its administrator.
+5. **Network:** the runner needs the npm registry and Docker Hub, or internal mirrors of them.
+6. **Internal certificate authority:** set `NODE_EXTRA_CA_CERTS` on the runner to its certificate file, and make git and
+   Docker trust it too.
+
+Then run the `docs` workflow by hand. [Repositories](./repositories.md) on the new site must show the new addresses.
 
 ## The docs server
 

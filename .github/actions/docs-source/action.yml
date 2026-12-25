@@ -9,7 +9,7 @@ inputs:
     required: true
   source-dir:
     description: Folder of the calling repository's checkout
-    default: source
+    default: _docs/source
   docs-repo:
     description: The docs repository as owner/name
     required: true
@@ -23,7 +23,13 @@ inputs:
 runs:
   using: composite
   steps:
+    # A runner of GitHub Enterprise Server may have no internet access to download Node, so use its own if it can.
+    # Same steps as ../node: an action cannot call another one by a path relative to itself.
+    - id: node
+      shell: bash
+      run: echo "major=$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)" >> "$GITHUB_OUTPUT"
     - uses: actions/setup-node@v4
+      if: fromJSON(steps.node.outputs.major) < 20
       with:
         node-version: 20
 

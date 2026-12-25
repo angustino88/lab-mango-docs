@@ -1,0 +1,14 @@
+name: Node
+description: Makes sure that the runner has Node 20 or later
+
+runs:
+  using: composite
+  steps:
+    # A runner of GitHub Enterprise Server may have no internet access to download Node, so use its own if it can.
+    - id: node
+      shell: bash
+      run: echo "major=$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)" >> "$GITHUB_OUTPUT"
+    - uses: actions/setup-node@v4
+      if: fromJSON(steps.node.outputs.major) < 20
+      with:
+        node-version: 20

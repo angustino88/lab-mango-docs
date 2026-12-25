@@ -53,10 +53,11 @@ To restrict the developer section to engineers, protect `/developer/` at the pro
 
 | Where | Name | Purpose |
 |---|---|---|
-| Secret (this repo, source repos) | `SOURCE_REPOS_READ_TOKEN` | Read access to the source repositories. Only needed if they are private |
+| Secret (this repo, source repos) | `SOURCE_REPOS_READ_TOKEN` | Read access to the source repositories and this one. Needed if they are private or internal |
 | Variable (this repo) | `DOCS_SITE_URL` | Public URL of the docs, e.g. `https://docs.labmango.example` |
 | Variable (this repo) | `DOCS_APP_URL` | URL of the Lab Mango app, for the "Open Lab Mango" link (hidden if unset) |
 | Variable (this repo) | `DOCS_REGISTRY` | Container registry, if not `ghcr.io`, with the secrets `REGISTRY_USERNAME` and `REGISTRY_PASSWORD` |
+| Variable (this repo, source repos) | `DOCS_RUNNER` | Runner label, if not `ubuntu-latest` |
 | Secret (source repos) | `DOCS_DISPATCH_TOKEN` | Lets them ask this repository to rebuild |
 | Variable (source repos) | `DOCS_REPO` | Only if this repository is not `<same owner>/lab-mango-docs` |
 | Frontend build | `VITE_DOCS_URL` | Shows the docs link in the app header |
