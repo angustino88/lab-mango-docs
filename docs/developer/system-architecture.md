@@ -28,17 +28,17 @@ flowchart TD
   end
 ```
 
-| Part | Repository | Does | Read more |
-|---|---|---|---|
-| Frontend | `beauty` | React app. Its nginx serves the build and proxies API calls, so the browser uses one origin | [Frontend](./frontend/getting-started.md), [deployment](./frontend/deployment.md) |
-| Backend | `lab-mango` | Django modular monolith: all business rules, the REST API and WebSockets | [Backend architecture](./backend/architecture/index.md) |
-| Background jobs | `lab-mango` | Celery worker and beat: booking status, notifications, URS sync, telemetry rollups, schedules | [Environment variables](./backend/architecture/environment-variables.md) |
-| Router | [`router`](https://github.com/angustino88/router) | Sends each user and agent to their workspace's backend. Not needed for a single workspace | [Routing sync](./backend/agent-platform/routing-sync.md) |
-| Agent | Separate; not synced here | Runs on lab computers: activity, connected devices, booking check-in, license checks | [Agent platform](/developer/backend/agent-platform/) |
-| Telemetry gateway | Separate; not synced here | Reads sensors and sends their readings to the backend | [Environment telemetry](./backend/proposals/environment-telemetry.md) |
+| Part | Does | Read more |
+|---|---|---|
+| Frontend | React app. Its nginx serves the build and proxies API calls, so the browser uses one origin | [Frontend](./frontend/getting-started.md), [deployment](./frontend/deployment.md) |
+| Backend | Django modular monolith: all business rules, the REST API and WebSockets | [Backend architecture](./backend/architecture/index.md) |
+| Background jobs (backend code) | Celery worker and beat: booking status, notifications, URS sync, telemetry rollups, schedules | [Environment variables](./backend/architecture/environment-variables.md) |
+| Router | Sends each user and agent to their workspace's backend. Not needed for a single workspace | [Router](./router/getting-started.md), [deployment](./router/deployment.md), [routing sync](./backend/agent-platform/routing-sync.md) |
+| Agent | Runs on lab computers: activity, connected devices, booking check-in, license checks | [Agent](./agent/getting-started.md), [backend contract](./agent/agent-backend-integration.md), [agent platform](/developer/backend/agent-platform/) |
+| Telemetry gateway | Reads sensors and power meters and sends their readings to the backend | [Telemetry gateway](./telemetry-gateway/getting-started.md), [backend protocol](./telemetry-gateway/backend-protocol.md) |
+| Booking assistant | Chat assistant for bookings and equipment questions. Calls the backend's API as the signed-in user | [Booking assistant](./booking-assistant/getting-started.md), [architecture](./booking-assistant/architecture.md) |
 
-The agent and gateway programs were not available when this page was written. What it says about them comes from the
-backend's API and design documents.
+Each part's repository is listed under [Repositories](./repositories.md).
 
 ## Workspaces: one backend or several
 
@@ -131,5 +131,5 @@ Decisions that affect one repository are recorded there, for example the backend
 
 - **Agent authentication:** agents sign their requests today. Moving to client certificates (mTLS) is agreed in
   principle but not finished. See the [agent API design](./backend/agent-platform/backend-api.md).
-- **Telemetry:** the backend and the app support it; the design document still lists the gateway's collector program as
-  pending.
+- **Telemetry:** the backend, the app and the gateway support it; the
+  [design document](./backend/proposals/environment-telemetry.md) still lists the gateway's collector program as pending.

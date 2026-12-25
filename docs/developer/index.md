@@ -8,7 +8,7 @@ slug: /developer
 # Developer handbook
 
 One place for Lab Mango's engineering documentation: architecture, design specs, conventions, API standards,
-feature specifications, decisions and internal rules, for both the frontend and the backend.
+feature specifications, decisions and internal rules, for every part of the system.
 
 Engineering docs **live next to the code** in their own repository and are reviewed with the code. This site copies
 them on every build, so it always shows what is on `main`. See [How docs are synced](./docs-workflow.md).
@@ -31,6 +31,12 @@ them on every build, so it always shows what is on `main`. See [How docs are syn
 
 ## Sections
 
-- **Frontend:** React/TypeScript app, from the frontend repository.
-- **Backend:** Django backend, from `lab-mango`: architecture, conventions, API standards, feature specs (one folder
-  per feature), engineering rules, the agent platform, proposals and the AI-team process.
+- **Frontend:** the React/TypeScript app.
+- **Backend:** the Django backend: architecture, conventions, API standards, feature specs (one folder per feature),
+  engineering rules, the agent platform, proposals and the AI-team process.
+- **Router:** sends users and agents to their workspace's backend.
+- **Lab computer agent:** the program on each lab computer.
+- **Telemetry gateway:** reads sensors and sends their readings to the backend.
+- **Booking assistant:** the chat assistant for bookings and equipment questions.
+
+[Repositories](./repositories.md) lists where each part's code is and which commit this site shows.

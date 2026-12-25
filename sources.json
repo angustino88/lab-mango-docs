@@ -1,0 +1,95 @@
+{
+  "git": {
+    "baseUrl": "https://github.com/angustino88",
+    "links": {
+      "file": "{repo}/blob/{ref}/{path}",
+      "folder": "{repo}/tree/{ref}/{path}",
+      "edit": "{repo}/edit/{ref}/{path}"
+    }
+  },
+  "docsRepo": "lab-mango-docs",
+  "sources": [
+    {
+      "key": "frontend",
+      "repo": "beauty",
+      "label": "Frontend",
+      "position": 3,
+      "description": "React/TypeScript app: setup, design system and conventions.",
+      "pages": [
+        { "from": "README.md", "to": "getting-started.md" },
+        { "from": "docs/**/*.md", "to": "$1$2.md" }
+      ]
+    },
+    {
+      "key": "backend",
+      "repo": "lab-mango",
+      "label": "Backend",
+      "position": 4,
+      "description": "Django backend: architecture, conventions, API standards, feature specs and decisions.",
+      "pages": [
+        { "from": "README.md", "to": "getting-started.md" },
+        { "from": "AGENTS.md", "to": "engineering-rules/index.md" },
+        { "from": ".github/instructions/*.instructions.md", "to": "engineering-rules/$1.md" },
+        { "from": "packages/*/README.md", "to": "packages/$1.md" },
+        { "from": "docs/**/*.md", "to": "$1$2.md" },
+        { "from": "core/**/docs/*.md", "to": "features/$1$2.md", "dropFolders": ["features", "docs"] }
+      ],
+      "sections": {
+        "architecture": { "label": "Architecture", "position": 1 },
+        "architecture/decisions": { "label": "Decisions (ADRs)" },
+        "conventions": { "label": "Conventions", "position": 2 },
+        "api": { "label": "API standards", "position": 3 },
+        "features": { "label": "Feature specs", "position": 4 },
+        "engineering-rules": { "label": "Engineering rules", "position": 5 },
+        "agent-platform": { "label": "Agent platform", "position": 6 },
+        "proposals": { "label": "Proposals", "position": 7 },
+        "ai-team": { "label": "AI team", "position": 8 },
+        "packages": { "label": "Packages", "position": 9 }
+      }
+    },
+    {
+      "key": "router",
+      "repo": "router",
+      "label": "Router",
+      "position": 5,
+      "description": "Routes users and agents to the backend of their workspace: overview and deployment.",
+      "pages": [
+        { "from": "README.md", "to": "getting-started.md" },
+        { "from": "docs/**/*.md", "to": "$1$2.md" }
+      ]
+    },
+    {
+      "key": "agent",
+      "repo": "agent",
+      "label": "Lab computer agent",
+      "position": 6,
+      "description": "The program on each lab computer: architecture, backend contract, build and deployment.",
+      "pages": [
+        { "from": "README.md", "to": "getting-started.md" },
+        { "from": "docs/**/*.md", "to": "$1$2.md" }
+      ]
+    },
+    {
+      "key": "telemetry-gateway",
+      "repo": "telemetry-agent",
+      "label": "Telemetry gateway",
+      "position": 7,
+      "description": "Reads sensors and power meters and sends the readings to the backend.",
+      "pages": [
+        { "from": "README.md", "to": "getting-started.md" },
+        { "from": "docs/**/*.md", "to": "$1$2.md" }
+      ]
+    },
+    {
+      "key": "booking-assistant",
+      "repo": "chatbot",
+      "label": "Booking assistant",
+      "position": 8,
+      "description": "The chat assistant for bench bookings and equipment questions.",
+      "pages": [
+        { "from": "README.md", "to": "getting-started.md" },
+        { "from": "docs/**/*.md", "to": "$1$2.md" }
+      ]
+    }
+  ]
+}

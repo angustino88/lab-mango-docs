@@ -80,8 +80,7 @@ and **Lab Finance** are extra roles. See [Roles at a glance](./roles.md).
 - **Search:** press **Ctrl K** (**⌘K** on a Mac) to jump to a page by name.
 
 :::note For maintainers
-The menu comes from
-[`navigation.ts`](https://github.com/angustino88/beauty/blob/main/src/components/layout/navigation.ts) in the frontend.
-Who can do what comes from the [access matrix](../developer/backend/architecture/access-matrix.md). When either changes,
-update this page and [Roles at a glance](./roles.md).
+The menu comes from `src/components/layout/navigation.ts` in the frontend. Who can do what comes from the
+[access matrix](../developer/backend/architecture/access-matrix.md). When either changes, update this page and
+[Roles at a glance](./roles.md).
 :::
