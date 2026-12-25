@@ -59,6 +59,7 @@ flowchart LR
 
 A pull request is built with the default branch of all other repositories. It fails if it adds a link to a file that does
 not exist. Such links that were there before are listed as warnings in every build log and do not block anything.
+Templates whose links are only examples are listed under `exampleLinksIn` in `sources.json` and are not checked.
 
 ### Access tokens
 

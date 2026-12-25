@@ -28,6 +28,7 @@ export function parseConfig(config) {
       url: trimSlash(source.url || `${trimSlash(config.git.baseUrl)}/${source.repo}`),
       formerUrls: (source.formerUrls || []).map(trimSlash),
       sections: source.sections || {},
+      exampleLinksIn: (source.exampleLinksIn || []).map(patternToRegex),
       pages: source.pages.map((page) => ({ ...page, regex: patternToRegex(page.from) })),
     };
   });

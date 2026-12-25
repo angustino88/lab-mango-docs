@@ -34,6 +34,7 @@
         { "from": "docs/**/*.md", "to": "$1$2.md" },
         { "from": "core/**/docs/*.md", "to": "features/$1$2.md", "dropFolders": ["features", "docs"] }
       ],
+      "exampleLinksIn": ["docs/ai-team/templates/*.md"],
       "sections": {
         "architecture": { "label": "Architecture", "position": 1 },
         "architecture/decisions": { "label": "Decisions (ADRs)" },

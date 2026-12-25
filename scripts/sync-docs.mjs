@@ -98,11 +98,12 @@ function resolveRepoUrl(url, fromDir) {
 
 /**
  * Links in a source's pages to files that do not exist, as "file: target". Docusaurus cannot find these: on the
- * site they are links to the git server.
+ * site they are links to the git server. Files in `exampleLinksIn` (templates) are not checked.
  */
 function findBrokenLinks(source, root) {
   const broken = new Set();
-  for (const file of walk(root).filter((rel) => destinationOf(source, rel))) {
+  const checked = (rel) => destinationOf(source, rel) && !source.exampleLinksIn.some((regex) => regex.test(rel));
+  for (const file of walk(root).filter(checked)) {
     rewriteLinks(stripFrontMatter(fs.readFileSync(path.join(root, file), 'utf8')), (target) => {
       let linked = null;
       if (/^https?:/i.test(target)) {
